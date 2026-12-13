@@ -89,7 +89,8 @@ export default function Navbar({ tone = 'light' }: NavbarProps) {
       label: t('pages'),
       items: [
         { href: '/blog', label: t('blog'), desc: t('blogDesc') },
-        { href: '/team', label: t('team'), desc: t('teamDesc') }
+        { href: '/team', label: t('team'), desc: t('teamDesc') },
+        { href: '/application', label: t('application'), desc: t('applicationDesc') }
       ]
     }
   ];

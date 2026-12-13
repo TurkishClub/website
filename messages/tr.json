@@ -77,10 +77,10 @@
     },
     "featured": {
       "label": "Öne çıkanlar",
-      "all": "Tüm etkinlikler",
       "previous": "Önceki",
       "next": "Sonraki",
-      "open": "Aç"
+      "open": "Aç",
+      "all": "Tüm etkinlikler"
     },
     "event": {
       "label": "Sıradaki etkinlik",
@@ -152,7 +152,9 @@
     "eventCalendarDesc": "Luma'daki yaklaşan etkinliklerimiz",
     "openMenu": "Menüyü aç",
     "closeMenu": "Menüyü kapat",
-    "language": "Dil"
+    "language": "Dil",
+    "application": "Başvur",
+    "applicationDesc": "Üye ol"
   },
   "FAQ": {
     "title": "Sıkça Sorulan Sorular",
@@ -411,11 +413,60 @@
       "rateLimited": "Lütfen başka bir mesaj göndermeden önce 30 saniye bekleyin."
     }
   },
-  "PastEvents": {
-    "title": "Geçmiş Etkinlikler",
-    "description": "Burada geçmiş etkinliklerimiz hakkında bilgi bulabilirsiniz.",
-    "noEvents": "Geçmiş etkinlik bulunamadı.",
-    "location": "Konum: {location}",
-    "date": "Tarih: {date}"
+  "application": {
+    "meta": {
+      "title": "Üyelik başvurusu",
+      "description": "Turkish Club München’e üye olmak için başvur. Bize kendinden bahset, sana geri dönelim."
+    },
+    "form": {
+      "label": "Başvuru",
+      "title": "Bize kendinden bahset.",
+      "sections": {
+        "about": "Senin hakkında",
+        "study": "Eğitimin",
+        "club": "Neden kulüp"
+      },
+      "fields": {
+        "name": "Ad ve soyad",
+        "email": "E-posta adresi",
+        "university": "Üniversite (ör. TUM, LMU)",
+        "degree": "Derece (ör. lisans, yüksek lisans)",
+        "program": "Bölüm (ör. bilgisayar mühendisliği)",
+        "semester": "Dönem (ör. 3)",
+        "teams": "Hangi ekiplere katılmak istiyorsun?",
+        "otherTeam": "Başka hangi ekibe katılmak istiyorsun?",
+        "contribution": "Seçtiğin ekibe katılırsan ne yapmak isterdin?",
+        "contributionPlural": "Seçtiğin ekiplere katılırsan ne yapmak isterdin?",
+        "motivation": "Neden Turkish Club’a katılmak istiyorsun ve beklentilerin neler?",
+        "availability": "Haftada kaç saat ayırabilirsin?",
+        "cv": "Özgeçmiş"
+      },
+      "teams": {
+        "media": "Sosyal Medya",
+        "software": "Yazılım",
+        "content": "İçerik",
+        "events": "Etkinlik",
+        "other": "Diğer"
+      },
+      "teamsHint": "Bir veya birden fazla ekip seç.",
+      "cvHint": "En fazla 5 MB boyutunda bir PDF yükle.",
+      "errors": {
+        "field": "Lütfen bu alanı doldur.",
+        "email": "Lütfen geçerli bir e-posta adresi gir.",
+        "cvRequired": "Lütfen özgeçmişini yükle.",
+        "cvTooLarge": "Özgeçmişin en fazla 5 MB olabilir.",
+        "cvInvalid": "Lütfen geçerli bir PDF dosyası seç.",
+        "invalidFields": "Lütfen yanıtlarını kontrol edip tekrar dene.",
+        "rateLimited": "Çok fazla deneme yaptın. Lütfen bir dakika sonra tekrar dene.",
+        "inProgress": "Başvurun hâlâ işleniyor. Lütfen biraz sonra tekrar dene.",
+        "error": "Başvurunu doğrulayamadık. Yanıtların hâlâ burada. Lütfen tekrar dene."
+      },
+      "consent": {
+        "label": "Turkish Club München’in bu başvuruyu işlemek ve benimle iletişime geçmek için bilgilerimi saklamasını kabul ediyorum. *"
+      },
+      "submit": "Başvuruyu gönder",
+      "submitting": "Gönderiliyor ...",
+      "success": "Teşekkürler! Başvurun bize ulaştı. Yakında dönüş yapacağız."
+    }
   }
 }

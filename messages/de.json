@@ -77,10 +77,10 @@
     },
     "featured": {
       "label": "Highlights",
-      "all": "Alle Events",
       "previous": "Vorheriges Highlight",
       "next": "Nächstes Highlight",
-      "open": "Öffnen"
+      "open": "Öffnen",
+      "all": "Alle Events"
     },
     "event": {
       "label": "Nächstes Event",
@@ -152,7 +152,9 @@
     "eventCalendarDesc": "Unsere kommenden Events auf Luma",
     "openMenu": "Menü öffnen",
     "closeMenu": "Menü schließen",
-    "language": "Sprache"
+    "language": "Sprache",
+    "application": "Bewerben",
+    "applicationDesc": "Mitglied werden"
   },
   "FAQ": {
     "title": "FAQ",
@@ -406,11 +408,60 @@
       "rateLimited": "Bitte warten Sie 30 Sekunden, bevor Sie eine weitere Nachricht senden."
     }
   },
-  "PastEvents": {
-    "title": "Vergangene Veranstaltungen",
-    "description": "Hier finden Sie Informationen zu unseren vergangenen Veranstaltungen.",
-    "noEvents": "Keine vergangenen Veranstaltungen gefunden.",
-    "location": "Ort: {location}",
-    "date": "Datum: {date}"
+  "application": {
+    "meta": {
+      "title": "Mitglied werden",
+      "description": "Bewirb dich als Mitglied beim Turkish Club München. Erzähl uns von dir und wir melden uns bei dir."
+    },
+    "form": {
+      "label": "Bewerbung",
+      "title": "Erzähl uns von dir.",
+      "sections": {
+        "about": "Über dich",
+        "study": "Dein Studium",
+        "club": "Warum der Club"
+      },
+      "fields": {
+        "name": "Vor- und Nachname",
+        "email": "E-Mail-Adresse",
+        "university": "Hochschule (z. B. TUM, LMU)",
+        "degree": "Abschlussart (z. B. Bachelor, Master)",
+        "program": "Studiengang (z. B. Informatik)",
+        "semester": "Semester (z. B. 3)",
+        "teams": "In welchen Teams möchtest du mitmachen?",
+        "otherTeam": "Welches andere Team?",
+        "contribution": "Was würdest du in deinem Wunschteam gerne machen?",
+        "contributionPlural": "Was würdest du in deinen Wunschteams gerne machen?",
+        "motivation": "Warum möchtest du dem Turkish Club beitreten und was erwartest du?",
+        "availability": "Wie viele Stunden pro Woche kannst du einbringen?",
+        "cv": "Lebenslauf"
+      },
+      "teams": {
+        "media": "Social Media",
+        "software": "Software",
+        "content": "Content",
+        "events": "Veranstaltungen",
+        "other": "Sonstiges"
+      },
+      "teamsHint": "Wähle ein oder mehrere Teams aus.",
+      "cvHint": "Lade eine PDF-Datei mit maximal 5 MB hoch.",
+      "errors": {
+        "field": "Bitte fülle dieses Feld aus.",
+        "email": "Bitte gib eine gültige E-Mail-Adresse ein.",
+        "cvRequired": "Bitte lade deinen Lebenslauf hoch.",
+        "cvTooLarge": "Dein Lebenslauf darf höchstens 5 MB groß sein.",
+        "cvInvalid": "Bitte wähle eine gültige PDF-Datei aus.",
+        "invalidFields": "Bitte überprüfe deine Angaben und versuche es erneut.",
+        "rateLimited": "Zu viele Versuche. Bitte versuche es in einer Minute erneut.",
+        "inProgress": "Deine Bewerbung wird noch verarbeitet. Bitte versuche es gleich noch einmal.",
+        "error": "Wir konnten deine Bewerbung nicht bestätigen. Deine Angaben sind noch da. Bitte versuche es erneut."
+      },
+      "consent": {
+        "label": "Ich bin einverstanden, dass der Turkish Club München meine Angaben zur Bearbeitung dieser Bewerbung speichert und mich kontaktiert. *"
+      },
+      "submit": "Bewerbung senden",
+      "submitting": "Wird gesendet ...",
+      "success": "Danke! Deine Bewerbung ist angekommen. Wir melden uns bald."
+    }
   }
 }

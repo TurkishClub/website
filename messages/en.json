@@ -77,10 +77,10 @@
     },
     "featured": {
       "label": "Highlights",
-      "all": "All events",
       "previous": "Previous highlight",
       "next": "Next highlight",
-      "open": "Open"
+      "open": "Open",
+      "all": "All events"
     },
     "event": {
       "label": "Next event",
@@ -152,7 +152,9 @@
     "eventCalendarDesc": "Our upcoming events on Luma",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "language": "Language"
+    "language": "Language",
+    "application": "Apply",
+    "applicationDesc": "Become a member"
   },
   "FAQ": {
     "title": "FAQ",
@@ -411,11 +413,60 @@
       "rateLimited": "Please wait 30 seconds before sending another message."
     }
   },
-  "PastEvents": {
-    "title": "Past Events",
-    "description": "Here you can find information about our past events.",
-    "noEvents": "No past events found.",
-    "location": "Location: {location}",
-    "date": "Date: {date}"
+  "application": {
+    "meta": {
+      "title": "Apply to join",
+      "description": "Apply to become a member of Turkish Club München. Tell us about yourself and we will get back to you."
+    },
+    "form": {
+      "label": "Application",
+      "title": "Tell us about you.",
+      "sections": {
+        "about": "About you",
+        "study": "Your studies",
+        "club": "Why the club"
+      },
+      "fields": {
+        "name": "Full name",
+        "email": "Email address",
+        "university": "University (e.g. TUM, LMU)",
+        "degree": "Degree level (e.g. Bachelor’s, Master’s)",
+        "program": "Degree programme (e.g. Computer Science)",
+        "semester": "Semester (e.g. 3)",
+        "teams": "Which teams would you like to join?",
+        "otherTeam": "Which other team?",
+        "contribution": "What would you like to do on your chosen team?",
+        "contributionPlural": "What would you like to do on your chosen teams?",
+        "motivation": "Why do you want to join Turkish Club and what do you expect?",
+        "availability": "How many hours can you contribute per week?",
+        "cv": "CV"
+      },
+      "teams": {
+        "media": "Social media",
+        "software": "Software",
+        "content": "Content",
+        "events": "Events",
+        "other": "Other"
+      },
+      "teamsHint": "Select one or more teams.",
+      "cvHint": "Upload one PDF, up to 5 MB.",
+      "errors": {
+        "field": "Please complete this field.",
+        "email": "Please enter a valid email address.",
+        "cvRequired": "Please upload your CV.",
+        "cvTooLarge": "Your CV must be 5 MB or less.",
+        "cvInvalid": "Please select a valid PDF file.",
+        "invalidFields": "Please check your answers and try again.",
+        "rateLimited": "Too many attempts. Please try again in a minute.",
+        "inProgress": "Your application is still being processed. Please try again shortly.",
+        "error": "We couldn’t confirm your application. Your answers are still here. Please try again."
+      },
+      "consent": {
+        "label": "I agree that Turkish Club München may store my details to process this application and contact me. *"
+      },
+      "submit": "Send application",
+      "submitting": "Sending ...",
+      "success": "Thank you! Your application is in. We will be in touch soon."
+    }
   }
 }

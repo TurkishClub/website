@@ -15,6 +15,7 @@ export default function Footer() {
 
   const involved = [
     { href: '/team', label: t('team') },
+    { href: '/application', label: t('application') },
     { href: '/blog', label: t('blog') },
     { href: '/#contact', label: t('contact') }
   ];
