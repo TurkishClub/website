@@ -3,7 +3,7 @@ import {hasLocale, NextIntlClientProvider} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {ReactNode} from 'react';
 import {clsx} from 'clsx';
-import {Inter, Playfair_Display} from 'next/font/google';
+import {Caveat, Inter, Playfair_Display} from 'next/font/google';
 import {routing} from '@/i18n/routing';
 import {PostHogProvider} from '@/components/PostHogProvider';
 import SocialClickTracker from '@/components/SocialClickTracker';
@@ -25,6 +25,13 @@ const playfair = Playfair_Display({
   style: ['normal', 'italic'],
   display: 'swap',
   variable: '--font-playfair'
+});
+
+// Handwriting for the notes under the hero's photos.
+const caveat = Caveat({
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  variable: '--font-caveat'
 });
 
 export function generateStaticParams() {
@@ -66,7 +73,7 @@ export default async function LocaleLayout({children, params}: Props) {
         <link rel="preconnect" href="https://eu.i.posthog.com" />
         <link rel="preconnect" href="https://eu-assets.i.posthog.com" />
       </head>
-      <body className={clsx(inter.className, inter.variable, playfair.variable, 'flex min-h-full flex-col')}>
+      <body className={clsx(inter.className, inter.variable, playfair.variable, caveat.variable, 'flex min-h-full flex-col')}>
         <PostHogProvider>
           <SocialClickTracker />
           <NextIntlClientProvider>{children}</NextIntlClientProvider>

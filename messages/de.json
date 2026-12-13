@@ -64,31 +64,17 @@
   },
   "HomePage": {
     "hero": {
-      "ctaEvent": "Nächstes Event",
-      "before": "Ein Stück",
-      "after": "in München."
+      "ctaEvent": "Eventkalender",
+      "name": "Münchens türkischer Studentenclub,",
+      "lead": "damit wir",
+      "after": "."
     },
     "poll": {
       "question": "Was möchten Sie im Türkischen Verein sehen?"
     },
     "statement": {
-      "text": "Von Studierenden für Studierende: verschiedene Fächer, Städte und Akzente, mit einem gemeinsamen Wunsch, dass sich München ein bisschen mehr wie Zuhause anfühlt.",
+      "text": "Von Studierenden für Studierende: verschiedene Fächer, Städte und Geschmäcker, mit einem gemeinsamen Wunsch, dass sich München ein bisschen mehr wie Zuhause anfühlt.",
       "cta": "Unser Team"
-    },
-    "featured": {
-      "label": "Highlights",
-      "previous": "Vorheriges Highlight",
-      "next": "Nächstes Highlight",
-      "open": "Öffnen",
-      "all": "Alle Events"
-    },
-    "event": {
-      "label": "Nächstes Event",
-      "days": "Tage",
-      "hours": "Std",
-      "minutes": "Min",
-      "seconds": "Sek",
-      "calendar": "Ganzer Kalender"
     },
     "join": {
       "giant": "Kontakt aufnehmen.",
@@ -106,25 +92,52 @@
     "entry": [
       {
         "title": "Events",
-        "description": "Treffen, Kulturabende und Ausflüge, die die Community das ganze Jahr verbinden.",
+        "description": "Wir treffen uns das ganze Jahr: vom Tag der Republik bis zum Picknick im Englischen Garten, von Brettspielabenden bis zu Tech-Meetups.",
+        "items": [
+          "Cocktail zum Tag der Republik (29. Oktober)",
+          "Sommerpicknick",
+          "Brettspiel- & Rollenspielabend",
+          "Weihnachtsmarkt-Tour",
+          "Developers' Day",
+          "Sonntagsfrühstück"
+        ],
         "href": "https://lu.ma/user/turkishclub"
       },
       {
         "title": "Wohnheimsuche",
-        "description": "Vergleiche Studentenwohnheime in München nach Preis, Entfernung und Hochschule.",
+        "description": "Vergleiche mehr als 30 Studentenwohnheime in München nach Miete, Entfernung zum Campus und Zimmertyp.",
+        "items": [],
         "href": "/yurt-arama"
       },
       {
         "title": "Blog",
-        "description": "Geschichten und praktische Guides von Leuten, die es schon hinter sich haben.",
+        "description": "Praktische Guides für Neuankömmlinge in München, geschrieben von Studierenden, die das schon hinter sich haben.",
+        "items": [
+          "Antrag auf das Studentenvisum",
+          "Krankenversicherung mit A/T 11",
+          "Wohnungssuche in München",
+          "Unterwegs in München"
+        ],
         "href": "/blog"
       }
     ],
     "heroWords": [
-      "Zuhause",
-      "Heimat",
-      "Türkei",
-      "Kultur"
+      "uns zu Hause fühlen",
+      "erfolgreich sind",
+      "Gemeinschaft schaffen"
+    ],
+    "heroPhotos": [
+      "Cocktail zum Tag der Republik '26",
+      "Picknick, Englischer Garten",
+      "Weihnachtsmarkt-Tour",
+      "Brettspiel- & RPG-Abend",
+      "Onboarding, Hörsaal 0601",
+      "Sonntagsfrühstück",
+      "Länderabend",
+      "Developers' Day",
+      "Türkische Pop-Party",
+      "Weihnachtstreffen",
+      "29. Oktober '25"
     ]
   },
   "Navbar": {

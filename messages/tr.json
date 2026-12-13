@@ -64,31 +64,17 @@
   },
   "HomePage": {
     "hero": {
-      "ctaEvent": "Sıradaki etkinlik",
-      "before": "Münih'te",
-      "after": "bir parça."
+      "ctaEvent": "Etkinlik takvimi",
+      "name": "Münih'in Türk Öğrenci Kulübü,",
+      "lead": "",
+      "after": " için."
     },
     "poll": {
       "question": "Türk Kulübü'nde ne görmek istersiniz?"
     },
     "statement": {
-      "text": "Öğrenciler tarafından, öğrenciler için: farklı bölümler, şehirler ve şiveler; ortak tek bir dilek, Münih'i biraz daha ev gibi hissettirmek.",
+      "text": "Öğrenciler tarafından, öğrenciler için: farklı bölümler, şehirler ve zevkler; ortak tek bir dilek, Münih'i biraz daha ev gibi hissettirmek.",
       "cta": "Ekibimizle tanış"
-    },
-    "featured": {
-      "label": "Öne çıkanlar",
-      "previous": "Önceki",
-      "next": "Sonraki",
-      "open": "Aç",
-      "all": "Tüm etkinlikler"
-    },
-    "event": {
-      "label": "Sıradaki etkinlik",
-      "days": "Gün",
-      "hours": "Saat",
-      "minutes": "Dk",
-      "seconds": "Sn",
-      "calendar": "Tüm takvim"
     },
     "join": {
       "giant": "İletişime geç.",
@@ -106,25 +92,52 @@
     "entry": [
       {
         "title": "Etkinlikler",
-        "description": "Topluluğu yıl boyu bir arada tutan buluşmalar, kültür geceleri ve geziler.",
+        "description": "Yıl boyunca buluşuyoruz: Cumhuriyet Bayramı kutlamasından Englischer Garten'da pikniğe, kutu oyunu gecelerinden teknoloji buluşmalarına.",
+        "items": [
+          "29 Ekim Cumhuriyet Kokteyli",
+          "Yaz Pikniği",
+          "Kutu Oyunu & FRP Gecesi",
+          "Weihnachtsmarkt Turu",
+          "Developers' Day",
+          "Birlikte Pazar Kahvaltısı"
+        ],
         "href": "https://lu.ma/user/turkishclub"
       },
       {
         "title": "Yurt arama",
-        "description": "Münih'teki öğrenci yurtlarını fiyat, mesafe ve üniversiteye göre karşılaştır.",
+        "description": "Münih'teki 30'dan fazla öğrenci yurdunu kira, kampüse uzaklık ve oda tipine göre karşılaştır.",
+        "items": [],
         "href": "/yurt-arama"
       },
       {
         "title": "Blog",
-        "description": "Bu yollardan daha önce geçmiş insanlardan hikâyeler ve pratik rehberler.",
+        "description": "Münih'e yeni gelenler için, bu yollardan geçmiş öğrencilerin yazdığı pratik rehberler.",
+        "items": [
+          "Öğrenci vizesi başvurusu",
+          "A/T 11 ile sağlık sigortası",
+          "Münih'te ev arama",
+          "Ulaşım rehberi"
+        ],
         "href": "/blog"
       }
     ],
     "heroWords": [
-      "evden",
-      "memleketten",
-      "dostluktan",
-      "kültürden"
+      "evde hissetmemiz",
+      "başarılı olmamız",
+      "birlik yaratmamız"
+    ],
+    "heroPhotos": [
+      "29 Ekim '26 kokteyli, TUM",
+      "Yaz pikniği, Englischer Garten",
+      "Weihnachtsmarkt turu",
+      "Kutu oyunu & FRP gecesi",
+      "Onboarding, Hörsaal 0601",
+      "Pazar kahvaltısı",
+      "Länderabend",
+      "Developers' Day",
+      "Türkçe pop partisi",
+      "Noel buluşması",
+      "29 Ekim '25"
     ]
   },
   "Navbar": {

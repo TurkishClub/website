@@ -64,31 +64,17 @@
   },
   "HomePage": {
     "hero": {
-      "ctaEvent": "Next event",
-      "before": "A piece of",
-      "after": "in Munich."
+      "ctaEvent": "Event calendar",
+      "name": "Munich's Turkish Student Club,",
+      "lead": "so we can",
+      "after": "."
     },
     "poll": {
       "question": "What would you like to see in the Turkish Club?"
     },
     "statement": {
-      "text": "We are run by students, for students: different disciplines, cities and accents, sharing one wish, to make Munich feel a little more like home.",
+      "text": "We are run by students, for students: different disciplines, cities and tastes, sharing one wish, to make Munich feel a little more like home.",
       "cta": "Meet our team"
-    },
-    "featured": {
-      "label": "Highlights",
-      "previous": "Previous highlight",
-      "next": "Next highlight",
-      "open": "Open",
-      "all": "All events"
-    },
-    "event": {
-      "label": "Next event",
-      "days": "Days",
-      "hours": "Hours",
-      "minutes": "Min",
-      "seconds": "Sec",
-      "calendar": "Full calendar"
     },
     "join": {
       "giant": "Get in touch.",
@@ -106,25 +92,52 @@
     "entry": [
       {
         "title": "Events",
-        "description": "Socials, cultural nights and trips that keep the community close all year.",
+        "description": "We meet all year round: from celebrating Republic Day to picnics in the Englischer Garten, from board game nights to tech meetups.",
+        "items": [
+          "Republic Day Cocktail (29 October)",
+          "Summer Picnic",
+          "Board Game & RPG Night",
+          "Christmas Market Tour",
+          "Developers' Day",
+          "Sunday Breakfast"
+        ],
         "href": "https://lu.ma/user/turkishclub"
       },
       {
         "title": "Dorm search",
-        "description": "Compare student dorms across Munich by price, distance and university.",
+        "description": "Compare more than 30 student dorms in Munich by rent, distance to campus and room type.",
+        "items": [],
         "href": "/yurt-arama"
       },
       {
         "title": "Blog",
-        "description": "Stories and practical guides from people who have already been through it.",
+        "description": "Practical guides for newcomers to Munich, written by students who have been through it.",
+        "items": [
+          "Student visa application",
+          "Health insurance with A/T 11",
+          "Finding a flat in Munich",
+          "Getting around"
+        ],
         "href": "/blog"
       }
     ],
     "heroWords": [
-      "home",
-      "Türkiye",
-      "culture",
-      "community"
+      "feel at home",
+      "succeed",
+      "build unity"
+    ],
+    "heroPhotos": [
+      "Republic Day cocktail '26, TUM",
+      "Summer picnic, Englischer Garten",
+      "Christmas market tour",
+      "Board game & RPG night",
+      "Onboarding, Hörsaal 0601",
+      "Sunday breakfast",
+      "Länderabend",
+      "Developers' Day",
+      "Turkish pop party",
+      "Christmas meetup",
+      "29 October '25"
     ]
   },
   "Navbar": {

@@ -30,7 +30,6 @@ export const POST_QUERY = defineQuery(`*[_type == "post" && slug.current == $slu
   }
 }`);
 
-
 export const ADJACENT_POSTS_QUERY = defineQuery(`{
   "previousPost": *[
     _type == "post" &&
@@ -50,7 +49,6 @@ export const ADJACENT_POSTS_QUERY = defineQuery(`{
     "slug": slug.current
   }
 }`);
-
 
 export const DORM_QUERY =
   defineQuery(`*[_type == "dorm" && id == $id][0]{
@@ -80,23 +78,6 @@ export const DORMS_QUERY =
   distanceToMainCampus,
   description,
   roomTypes,
-}`);
-
-export const HIGHLIGHT_CARDS_QUERY =
-  defineQuery(`*[_type == "highlightCard"]{
-  _id,
-  title,
-  type,
-  description,
-  link,
-  "image": image{
-    asset->{
-      _id,
-      url
-    },
-    alt,
-    hotspot
-  }
 }`);
 
 export const HIGHLIGHT_CARD_QUERY =
@@ -144,11 +125,3 @@ export const GALLERY_QUERY =
   }
 }`);
 
-export const NEXT_EVENT_QUERY =
-  defineQuery(`*[_type == "event" && time > now()] | order(time asc)[0]{
-  _id,
-  name,
-  embedUrl,
-  time,
-  location
-}`);

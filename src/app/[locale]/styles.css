@@ -35,6 +35,7 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), Georgia, serif;
+  --font-hand: var(--font-caveat), 'Bradley Hand', cursive;
 }
 
 @layer base {

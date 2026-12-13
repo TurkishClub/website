@@ -7,7 +7,7 @@ const EASE_IN_OUT_STRONG = [0.77, 0, 0.175, 1] as const;
 /** Stop after two loops so the motion doesn't run forever. */
 const LOOPS = 2;
 
-/** Cycles through words, then settles on the first. Hidden from screen readers; the h1 has the full text. */
+/** Cycles through words, then settles on the first. Its width follows the current word. Hidden from screen readers; the h1 has the full text. */
 export default function RotatingWord({ words, interval = 2600 }: { words: string[]; interval?: number }) {
   const [step, setStep] = useState(0);
   const [tabVisible, setTabVisible] = useState(true);
@@ -54,16 +54,42 @@ export default function RotatingWord({ words, interval = 2600 }: { words: string
         transition: { duration: 0.6, ease: EASE_IN_OUT_STRONG }
       };
 
+  // Width of each word, so the box hugs the current word instead of the longest one.
+  const sizerRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const [widths, setWidths] = useState<number[]>([]);
+  const wordsKey = words.join('|');
+  useEffect(() => {
+    const measure = () => setWidths(sizerRefs.current.map((el) => el?.getBoundingClientRect().width ?? 0));
+    measure();
+    // Re-measure whenever a word's box changes size: web font swap-in, resize, zoom.
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(measure);
+    sizerRefs.current.forEach((el) => el && ro.observe(el));
+    return () => ro.disconnect();
+  }, [wordsKey]);
+  const width = widths[index];
+
   return (
-    <span ref={ref} aria-hidden className="relative inline-grid overflow-hidden whitespace-nowrap pb-[0.12em] pr-[0.1em]">
-      {/* Invisible copies reserve the height and width of the longest word */}
-      {words.map((word) => (
-        <span key={`size-${word}`} className="invisible col-start-1 row-start-1">
+    <span
+      ref={ref}
+      aria-hidden
+      className="relative inline-grid whitespace-nowrap pb-[0.12em] -mr-[0.08em] pr-[0.1em] text-left [clip-path:inset(0)] transition-[width] duration-[600ms] ease-in-out-strong motion-reduce:transition-none"
+      style={width ? { width: `calc(${width}px + 0.1em)` } : undefined}
+    >
+      {/* Invisible copies reserve the line height and measure each word's width */}
+      {words.map((word, i) => (
+        <span
+          key={`size-${word}`}
+          ref={(el) => {
+            sizerRefs.current[i] = el;
+          }}
+          className="invisible col-start-1 row-start-1 justify-self-start"
+        >
           {word}
         </span>
       ))}
       <AnimatePresence initial={false}>
-        <motion.span key={`${words[index]}-${step}`} className="col-start-1 row-start-1" {...motionProps}>
+        <motion.span key={`${words[index]}-${step}`} className="col-start-1 row-start-1 justify-self-start" {...motionProps}>
           {words[index]}
         </motion.span>
       </AnimatePresence>

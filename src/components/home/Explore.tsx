@@ -1,9 +1,9 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 
-type EntryItem = { title: string; description: string; href: string };
+type EntryItem = { title: string; description: string; items: string[]; href: string };
 
-/** The main things the club offers, as one simple list. */
+/** The main things the club offers, each with a few concrete examples. */
 export default function Explore() {
   const entries = useTranslations('HomeLists').raw('entry') as EntryItem[];
 
@@ -18,7 +18,18 @@ export default function Explore() {
               <span className="font-serif text-[clamp(2rem,4vw,3.5rem)] leading-[1.05] tracking-[-0.015em] transition-colors duration-200 group-hover:text-cardinal-700 md:col-span-5">
                 {item.title}
               </span>
-              <span className="max-w-md text-lg leading-relaxed text-ink-700 md:col-span-7">{item.description}</span>
+              <span className="flex max-w-xl flex-col gap-4 md:col-span-7">
+                <span className="text-lg leading-relaxed text-ink-700">{item.description}</span>
+                {item.items.length > 0 && (
+                  <span className="grid gap-x-6 text-base text-ink-950 sm:grid-cols-2">
+                    {item.items.map((name) => (
+                      <span key={name} className="border-t border-ink-950/15 py-2">
+                        {name}
+                      </span>
+                    ))}
+                  </span>
+                )}
+              </span>
             </>
           );
           return (
