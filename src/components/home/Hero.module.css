@@ -1,0 +1,161 @@
+.album {
+  --title: min(4.65vw, 4.65rem, max(3rem, 9.5svh));
+  --title-de: min(3.9vw, 3.9rem, max(2.5rem, 8svh));
+  isolation: isolate;
+  display: grid;
+  flex: 1;
+  width: min(100%, 100rem);
+  margin-inline: auto;
+  grid-template: minmax(7rem, 1fr) auto minmax(7rem, 1fr) / 100%;
+  padding-block: 0.25rem 1.75rem;
+  row-gap: clamp(1rem, 10svh - 4rem, 2.5rem);
+}
+
+.copy {
+  grid-area: 2 / 1;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: clamp(1.25rem, 6svh - 1.25rem, 2.5rem);
+}
+
+/* Share the remaining height after the nav, headline and links have laid out.
+   The 1:1 photo, margins and two caption lines make a print about 1.23x tall. */
+.row {
+  grid-column: 1;
+  container-type: size;
+  display: grid;
+  grid-template-columns: 100%;
+  grid-template-rows: 100%;
+  align-items: center;
+  pointer-events: none;
+}
+
+.print {
+  --size: min(12.5cqw, 79cqh);
+  grid-area: 1 / 1;
+  position: relative;
+  left: var(--x);
+  width: var(--size);
+  padding: calc(var(--size) * 0.052);
+  padding-bottom: 0;
+  background: linear-gradient(145deg, #fffdfa, #f8f2e7);
+  box-shadow:
+    0 1px 2px #1c080a66,
+    0 4px 8px -3px #1c080a80,
+    0 15px 26px -10px #15020499;
+  pointer-events: auto;
+  translate: -50% var(--y);
+  rotate: var(--tilt);
+}
+
+.row:nth-child(2) .print {
+  --size: min(11.8cqw, 74cqh, 20svh);
+}
+
+.print > * {
+  pointer-events: none;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 2% 5%, var(--light), transparent 68%),
+    radial-gradient(ellipse at 84% 110%, var(--dark), transparent 74%),
+    var(--mid);
+  box-shadow: inset 0 0 0 1px #3510090d, inset 0 2px 6px #35100912;
+}
+
+.print figcaption {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  text-wrap: balance;
+  min-height: 2.7em;
+  font-size: calc(var(--size) * 0.112);
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .print {
+    animation: deal 850ms var(--ease-out-strong) var(--delay) backwards;
+    transition: rotate 450ms var(--ease-out-strong), scale 450ms var(--ease-out-strong),
+      transform 240ms var(--ease-out-strong), box-shadow 450ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .print:hover {
+      z-index: 1;
+      rotate: 0deg;
+      scale: 1.13;
+      transform: perspective(35rem) rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
+      box-shadow: 0 4px 8px #1c080a40, 0 24px 36px -8px #150204b3;
+    }
+
+    .placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 30%, #fff4 50%, transparent 65%);
+      transform: translateX(-100%);
+    }
+
+    .print:hover .placeholder::after {
+      transform: translateX(100%);
+      transition: transform 650ms ease-out;
+    }
+  }
+}
+
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateX(calc((50% - var(--x)) * 1.5)) translateY(12%) rotate(calc(var(--tilt) * -1.6)) scale(0.82);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2%) rotate(calc(var(--tilt) * 0.15)) scale(1.015);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Two smaller fans leave the full width for the title on narrow screens. */
+@media (width < 56rem) {
+  .album {
+    --title: min(8.4vw, 3.7rem);
+    --title-de: min(6.4vw, 3.1rem);
+    padding-block: 0.5rem 1.5rem;
+    row-gap: clamp(1rem, 10svh - 2.5rem, 2rem);
+  }
+
+  .copy {
+    padding-inline: 0.75rem;
+  }
+
+  .print {
+    --size: min(28cqw, 78cqh, 12rem);
+    left: 50%;
+  }
+
+  .row:nth-child(2),
+  .row:first-child .print:nth-child(even),
+  .row:nth-child(3) .print:nth-child(3) {
+    display: none;
+  }
+
+  .print:first-child {
+    left: 19%;
+    translate: -50% 4%;
+  }
+
+  .print:last-child {
+    left: 81%;
+    translate: -50% 3%;
+  }
+}

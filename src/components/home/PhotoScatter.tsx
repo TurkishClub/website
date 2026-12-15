@@ -1,54 +1,67 @@
-import { useTranslations } from 'next-intl';
-import { ImageIcon } from 'lucide-react';
-import { cn } from '@/lib/utils';
+'use client';
 
-/**
- * Printed photos spread across the hero like an album tipped out on a table.
- * They overlap each other and crowd the edges, leaving the middle for the title.
- * Photos are placeholders for now: swap `tone` for an <Image> when real photos exist.
- * `mobile` holds position and tilt below md (empty hides it on phones); `desktop` from md.
- */
-const PHOTOS = [
-  // Top row
-  { mobile: '-left-[6%] -top-[3%] -rotate-[8deg]', desktop: 'md:-left-[1%] md:-top-[4%]', tone: 'linear-gradient(160deg,#c9b8a3,#7f6552)' },
-  { mobile: '', desktop: 'md:left-[18%] md:-top-[9%] rotate-[5deg]', tone: 'linear-gradient(170deg,#a9b8a6,#55705c)' },
-  { mobile: 'left-[34%] -top-[6%] -rotate-[3deg]', desktop: 'md:left-[38%] md:-top-[2%]', tone: 'linear-gradient(150deg,#dcc8ae,#a2764c)' },
-  { mobile: '', desktop: 'md:left-[59%] md:-top-[8%] rotate-[6deg]', tone: 'linear-gradient(165deg,#8d6f78,#3a2b33)' },
-  { mobile: '-right-[7%] top-[1%] -rotate-[6deg]', desktop: 'md:right-auto md:left-[80%] md:-top-[3%]', tone: 'linear-gradient(155deg,#c4b6a6,#71655b)' },
-  // Sides, beside the title
-  { mobile: '', desktop: 'md:-left-[6%] md:top-[34%] rotate-[9deg]', tone: 'linear-gradient(160deg,#e3cda9,#ad8052)' },
-  { mobile: '', desktop: 'md:left-[91%] md:top-[38%] -rotate-[10deg]', tone: 'linear-gradient(170deg,#9eb0b8,#4f6670)' },
-  // Bottom row
-  { mobile: '-left-[4%] top-[71%] rotate-[6deg]', desktop: 'md:left-[4%] md:top-[64%]', tone: 'linear-gradient(165deg,#7a5c66,#2f2430)' },
-  { mobile: 'left-[30%] top-[74%] -rotate-[5deg]', desktop: 'md:left-[27%] md:top-[67%]', tone: 'linear-gradient(150deg,#d6c3a5,#957252)' },
-  { mobile: '', desktop: 'md:left-[54%] md:top-[68%] rotate-[4deg]', tone: 'linear-gradient(160deg,#b9a593,#6c5546)' },
-  { mobile: '-right-[6%] top-[72%] -rotate-[7deg]', desktop: 'md:right-auto md:left-[78%] md:top-[64%]', tone: 'linear-gradient(155deg,#a8b39b,#5b6b4f)' }
+import type { CSSProperties, PointerEvent } from 'react';
+import { ImageIcon } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import styles from './Hero.module.css';
+
+// Caption indices refer to HomeLists.heroPhotos. Keep positions independent of the photos.
+const ROWS = [
+  [
+    { caption: 0, x: 14, y: 9, tilt: -11, colors: ['#ffcc95', '#c67457', '#702e37'] },
+    { caption: 1, x: 32, y: 0, tilt: -5, colors: ['#e5e5a5', '#86aa8a', '#295453'] },
+    { caption: 2, x: 50, y: -4, tilt: 3, colors: ['#ffe5ae', '#df9d5a', '#a24834'] },
+    { caption: 3, x: 68, y: 2, tilt: -4, colors: ['#e8b3be', '#986e92', '#432d50'] },
+    { caption: 4, x: 86, y: 10, tilt: 10, colors: ['#fbdf9b', '#c99472', '#74504a'] }
+  ],
+  [
+    { caption: 5, x: 9, y: 7, tilt: 7, colors: ['#ffe6ad', '#e4a95c', '#975236'] },
+    { caption: 6, x: 91, y: 5, tilt: -8, colors: ['#b2e2e0', '#6499af', '#284060'] }
+  ],
+  [
+    { caption: 7, x: 22, y: -12, tilt: 10, colors: ['#c5c6e7', '#7b80a8', '#393154'] },
+    { caption: 8, x: 41, y: 0, tilt: -5, colors: ['#ffccab', '#da7880', '#8a3353'] },
+    { caption: 9, x: 59, y: -2, tilt: 5, colors: ['#ffdb9c', '#cd825e', '#763133'] },
+    { caption: 10, x: 78, y: -13, tilt: -10, colors: ['#f9e3a9', '#a2b183', '#405a4f'] }
+  ]
 ];
+
+// Offset coordinates stay local to the paper, even as the print tilts.
+function tiltPrint({ currentTarget, nativeEvent, pointerType }: PointerEvent<HTMLElement>) {
+  if (pointerType !== 'mouse') return;
+  const x = nativeEvent.offsetX / currentTarget.clientWidth - 0.5;
+  const y = nativeEvent.offsetY / currentTarget.clientHeight - 0.5;
+  currentTarget.style.setProperty('--pitch', `${-y * 18}deg`);
+  currentTarget.style.setProperty('--yaw', `${x * 18}deg`);
+}
 
 export default function PhotoScatter() {
   const captions = useTranslations('HomeLists').raw('heroPhotos') as string[];
 
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0">
-      {PHOTOS.map((photo, i) => (
+  return ROWS.map((row, i) => (
+    <div key={i} className={styles.row} style={{ gridRow: i + 1 }} aria-hidden>
+      {row.map(({ caption, x, y, tilt, colors: [light, mid, dark] }) => (
         <figure
-          key={i}
-          className={cn(
-            'pointer-events-auto absolute w-[clamp(8.5rem,15.5vw,15.5rem)] bg-[#fbf8f2] p-[clamp(0.45rem,0.8vw,0.85rem)] pb-0 shadow-[0_1px_2px_rgba(0,0,0,0.3),0_16px_32px_-10px_rgba(0,0,0,0.6)]',
-            // Straighten and lift slightly on hover, only where hover exists.
-            'transition-transform duration-200 ease-out-strong [@media(hover:hover)_and_(pointer:fine)]:hover:z-10 [@media(hover:hover)_and_(pointer:fine)]:hover:rotate-0 [@media(hover:hover)_and_(pointer:fine)]:hover:scale-[1.03]',
-            photo.mobile || 'hidden md:block',
-            photo.desktop
-          )}
+          key={caption}
+          className={styles.print}
+          onPointerMove={tiltPrint}
+          style={{
+            '--x': `${x}%`,
+            '--y': `${y}%`,
+            '--tilt': `${tilt}deg`,
+            '--delay': `${Math.abs(x - 50) * 7 + i * 70}ms`,
+            '--light': light,
+            '--mid': mid,
+            '--dark': dark
+          } as CSSProperties}
         >
-          <div className="flex aspect-square items-center justify-center" style={{ background: photo.tone }}>
-            <ImageIcon className="h-1/4 w-1/4 text-white/30" strokeWidth={1.25} />
+          {/* Replace this square with the event photo when available. */}
+          <div className={styles.placeholder}>
+            <ImageIcon className="size-1/5 text-white/55" strokeWidth={1.25} />
           </div>
-          <figcaption className="text-balance py-[0.5em] text-center font-hand text-[clamp(0.95rem,1.5vw,1.5rem)] leading-[1.05] text-ink-700">
-            {captions[i]}
-          </figcaption>
+          <figcaption className="font-hand text-ink-700">{captions[caption]}</figcaption>
         </figure>
       ))}
     </div>
-  );
+  ));
 }

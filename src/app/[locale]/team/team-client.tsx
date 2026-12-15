@@ -101,7 +101,7 @@ export default function TeamPageClient() {
         </div>
       </section>
 
-      <section className="bg-cardinal-700 text-white">
+      <section className="bg-cardinal-800 text-white">
         <div className="mx-auto max-w-[90rem] px-4 py-20 md:px-6 md:py-28">
           <p className="max-w-4xl font-serif text-[clamp(1.75rem,3.4vw,3.1rem)] font-normal leading-[1.18] tracking-[-0.01em]">
             {t('closing.text')}

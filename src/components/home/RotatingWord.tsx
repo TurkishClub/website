@@ -73,7 +73,7 @@ export default function RotatingWord({ words, interval = 2600 }: { words: string
     <span
       ref={ref}
       aria-hidden
-      className="relative inline-grid whitespace-nowrap pb-[0.12em] -mr-[0.08em] pr-[0.1em] text-left [clip-path:inset(0)] transition-[width] duration-[600ms] ease-in-out-strong motion-reduce:transition-none"
+      className="relative inline-grid overflow-clip whitespace-nowrap pb-[0.12em] -mr-[0.08em] pr-[0.1em] text-left transition-[width] duration-[600ms] ease-in-out-strong motion-reduce:transition-none"
       style={width ? { width: `calc(${width}px + 0.1em)` } : undefined}
     >
       {/* Invisible copies reserve the line height and measure each word's width */}

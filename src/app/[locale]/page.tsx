@@ -18,8 +18,10 @@ export default async function IndexPage({ params }: Props) {
 
   return (
     <main className="min-h-screen bg-stone-100">
-      <Navbar tone="dark" />
-      <Hero />
+      <div className="flex min-h-svh flex-col bg-maroon-950 [&>header]:bg-transparent">
+        <Navbar tone="dark" />
+        <Hero />
+      </div>
       <Explore />
       <Statement />
       <Faq />
