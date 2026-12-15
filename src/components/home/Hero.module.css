@@ -31,12 +31,16 @@
   pointer-events: none;
 }
 
-.print {
+.slot {
   --size: min(12.5cqw, 79cqh);
   grid-area: 1 / 1;
   position: relative;
   left: var(--x);
   width: var(--size);
+  translate: -50% var(--y);
+}
+
+.print {
   padding: calc(var(--size) * 0.052);
   padding-bottom: 0;
   background: linear-gradient(145deg, #fffdfa, #f8f2e7);
@@ -45,11 +49,10 @@
     0 4px 8px -3px #1c080a80,
     0 15px 26px -10px #15020499;
   pointer-events: auto;
-  translate: -50% var(--y);
   rotate: var(--tilt);
 }
 
-.row:nth-child(2) .print {
+.row:nth-child(2) .slot {
   --size: min(11.8cqw, 74cqh, 20svh);
 }
 
@@ -81,6 +84,21 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* The scroll layer moves independently of the paper's entrance and hover. */
+  .copy {
+    transform: translateY(calc(4svh * var(--scroll, 0)));
+  }
+
+  .slot {
+    --drift: calc((var(--x) - 50%) * 2.4);
+    transform: translate(calc(var(--drift) * var(--scroll, 0)), calc(var(--drop, -9svh) * var(--scroll, 0)))
+      rotate(calc(var(--tilt) * var(--scroll, 0))) scale(calc(1 - 0.18 * var(--scroll, 0)));
+  }
+
+  .row:nth-child(2) { --drop: 2svh; }
+  .row:nth-child(2) .slot { --drift: calc((var(--x) - 50%) * 0.4); }
+  .row:nth-child(3) { --drop: 3svh; }
+
   .print {
     animation: deal 850ms var(--ease-out-strong) var(--delay) backwards;
     transition: rotate 450ms var(--ease-out-strong), scale 450ms var(--ease-out-strong),
@@ -88,8 +106,11 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .print:hover {
+    .slot:hover {
       z-index: 1;
+    }
+
+    .print:hover {
       rotate: 0deg;
       scale: 1.13;
       transform: perspective(35rem) rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
@@ -138,23 +159,26 @@
     padding-inline: 0.75rem;
   }
 
-  .print {
+  .slot {
     --size: min(28cqw, 78cqh, 12rem);
+    --drift: 0%;
     left: 50%;
   }
 
   .row:nth-child(2),
-  .row:first-child .print:nth-child(even),
-  .row:nth-child(3) .print:nth-child(3) {
+  .row:first-child .slot:nth-child(even),
+  .row:nth-child(3) .slot:nth-child(3) {
     display: none;
   }
 
-  .print:first-child {
+  .slot:first-child {
+    --drift: -9%;
     left: 19%;
     translate: -50% 4%;
   }
 
-  .print:last-child {
+  .slot:last-child {
+    --drift: 9%;
     left: 81%;
     translate: -50% 3%;
   }

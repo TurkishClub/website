@@ -1,0 +1,22 @@
+.word {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal='pending']:not(:focus-within) :is(.word, .details) {
+    opacity: 0;
+    transform: translateY(clamp(2rem, 5svh, 3rem));
+  }
+
+  [data-reveal='visible'] :is(.word, .details) {
+    transition: opacity 720ms ease-out, transform 900ms cubic-bezier(0.23, 0.75, 0.25, 1);
+  }
+
+  [data-reveal='visible'] .details {
+    transition-delay: 120ms;
+  }
+
+  [data-reveal]:focus-within :is(.word, .details) {
+    transition: none;
+  }
+}

@@ -1,0 +1,37 @@
+.window {
+  display: inline-grid;
+  overflow: clip;
+  line-height: 1.25;
+  --rise: 0%;
+}
+
+.window[data-diagonal='true'] {
+  --rise: -100%;
+}
+
+.window > span {
+  position: relative;
+}
+
+.window > span::after {
+  content: attr(data-glyph);
+  position: absolute;
+  inset: 0;
+  transform: translate(-100%, calc(-1 * var(--rise)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, button):is(:focus-visible, :active) .window > span {
+    animation: slide 370ms var(--ease-in-out-strong);
+  }
+
+  @media (hover: hover) {
+    :is(a, button):hover .window > span {
+      animation: slide 370ms var(--ease-in-out-strong);
+    }
+  }
+}
+
+@keyframes slide {
+  to { transform: translate(100%, var(--rise)); }
+}

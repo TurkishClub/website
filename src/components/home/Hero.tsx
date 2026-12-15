@@ -15,8 +15,7 @@ export default function Hero() {
   const german = useLocale() === 'de';
 
   return (
-    <section className={`${styles.album} text-white`}>
-      <PhotoScatter />
+    <PhotoScatter>
       <div className={styles.copy}>
         <h1
           className="font-serif font-normal leading-[1.06] tracking-[-0.025em]"
@@ -44,6 +43,6 @@ export default function Hero() {
           </Pill>
         </div>
       </div>
-    </section>
+    </PhotoScatter>
   );
 }

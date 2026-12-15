@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
+import SlidingArrow from '../SlidingArrow';
 
 type Variant = 'ink' | 'onRed' | 'outline' | 'light' | 'onDark';
 
@@ -13,7 +14,7 @@ const VARIANTS: Record<Variant, string> = {
 };
 
 const BASE =
-  'group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-[color,background-color,border-color,transform] duration-160 ease-out-strong active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60';
+  'group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-[color,background-color,border-color,scale] duration-160 ease-out-strong motion-safe:active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60';
 
 /** Pill classes for elements that are not links (e.g. a <button>). */
 export function pillClass(variant: Variant = 'ink', className?: string) {
@@ -41,11 +42,7 @@ export function Pill({
   const content = (
     <>
       {children}
-      {glyph && (
-        <span aria-hidden className="transition-transform duration-200 ease-out-strong group-hover:translate-x-0.5">
-          {glyph}
-        </span>
-      )}
+      {glyph && <SlidingArrow glyph={glyph} />}
     </>
   );
 

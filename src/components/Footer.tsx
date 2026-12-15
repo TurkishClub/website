@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import FooterReveal from './FooterReveal';
 
 const SOCIALS = [
   { href: 'https://www.instagram.com/turkishclub.munich/', label: 'Instagram' },
@@ -23,10 +24,10 @@ export default function Footer() {
     { href: '/yurt-arama', label: t('dormSearch') }
   ];
 
-  const linkClass = 'group inline-flex items-center gap-1.5 text-base hover:underline underline-offset-4';
+  const linkClass = 'inline-flex items-center gap-1.5 text-base';
 
   return (
-    <footer className="text-white">
+    <FooterReveal>
       <div className="bg-maroon-950">
         <div className="mx-auto grid max-w-[90rem] gap-12 px-4 py-14 md:grid-cols-12 md:gap-6 md:px-6 md:py-16">
           <div className="md:col-span-6">
@@ -83,6 +84,6 @@ export default function Footer() {
           </p>
         </div>
       </div>
-    </footer>
+    </FooterReveal>
   );
 }

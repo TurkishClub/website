@@ -64,8 +64,19 @@ export default function Navbar({ tone = 'light' }: NavbarProps) {
   const reduceMotion = useReducedMotion();
   const t = useTranslations('Navbar');
   const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const navRef = useRef<HTMLElement | null>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const glide = { duration: reduceMotion ? 0 : 0.32, ease: EASE_OUT_STRONG };
+  const highlight = (
+    <motion.span
+      aria-hidden
+      layoutId={reduceMotion ? undefined : 'nav-highlight'}
+      transition={glide}
+      className={cn('pointer-events-none absolute inset-0 -z-10 rounded-full', dark ? 'bg-white/10' : 'bg-ink-950/5')}
+    />
+  );
 
   const groups: NavGroup[] = [
     {
@@ -108,7 +119,11 @@ export default function Navbar({ tone = 'light' }: NavbarProps) {
     const onPointer = (event: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(event.target as Node)) setOpenGroup(null);
     };
-    const onKey = (event: KeyboardEvent) => event.key === 'Escape' && setOpenGroup(null);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      navRef.current?.querySelector<HTMLButtonElement>('button[aria-expanded="true"]')?.focus();
+      setOpenGroup(null);
+    };
     document.addEventListener('mousedown', onPointer);
     document.addEventListener('keydown', onKey);
     return () => {
@@ -118,9 +133,23 @@ export default function Navbar({ tone = 'light' }: NavbarProps) {
   }, [openGroup]);
 
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    if (!mobileOpen) return;
+    const desktop = window.matchMedia('(min-width: 64rem)');
+    const close = () => setMobileOpen(false);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        close();
+        menuButton.current?.focus();
+      }
+    };
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    desktop.addEventListener('change', close);
+    document.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = previous;
+      desktop.removeEventListener('change', close);
+      document.removeEventListener('keydown', onKey);
     };
   }, [mobileOpen]);
 
@@ -131,7 +160,15 @@ export default function Navbar({ tone = 'light' }: NavbarProps) {
           <Wordmark accent={dark ? 'text-white/55' : 'text-cardinal-700'} />
         </Link>
 
-        <nav ref={navRef} aria-label="Main" className="hidden items-center gap-1 pt-1 lg:flex">
+        <nav
+          ref={navRef}
+          aria-label="Main"
+          className="hidden items-center gap-1 pt-1 lg:flex"
+          onPointerLeave={() => setHovered(null)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setOpenGroup(null);
+          }}
+        >
           {groups.map((group) => {
             const open = openGroup === group.id;
             return (
@@ -141,42 +178,35 @@ export default function Navbar({ tone = 'light' }: NavbarProps) {
                   aria-expanded={open}
                   aria-controls={`nav-${group.id}`}
                   onClick={() => setOpenGroup(open ? null : group.id)}
+                  onPointerEnter={(event) => {
+                    if (event.pointerType === 'mouse') setHovered(group.id);
+                  }}
                   className={cn(
-                    'flex items-center gap-1.5 rounded-full px-4 py-2 text-[0.95rem] font-medium transition-[background-color,color,transform] duration-160 ease-out-strong active:scale-[0.97]',
-                    open
-                      ? dark
-                        ? 'bg-white text-maroon-950'
-                        : 'bg-ink-950 text-white'
-                      : dark
-                        ? 'hover:bg-white/10'
-                        : 'hover:bg-stone-200'
+                    'relative isolate flex items-center gap-1.5 rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors duration-160 ease-out-strong',
+                    open && (dark ? 'bg-white text-maroon-950' : 'bg-ink-950 text-white')
                   )}
                 >
+                  {hovered === group.id && highlight}
                   {group.label}
                   <ChevronDown
                     aria-hidden
                     className={cn('h-4 w-4 transition-transform duration-200 ease-out-strong', open && 'rotate-180')}
                   />
                 </button>
-                <AnimatePresence>
+                <AnimatePresence initial={false}>
                   {open && (
                     <motion.ul
                       id={`nav-${group.id}`}
-                      initial={{ opacity: 0, transform: 'translateY(-4px) scale(0.97)' }}
-                      animate={{
-                        opacity: 1,
-                        transform: 'translateY(0px) scale(1)',
-                        transition: { duration: 0.18, ease: EASE_OUT_STRONG }
-                      }}
-                      exit={{
-                        opacity: 0,
-                        transform: 'translateY(-4px) scale(0.97)',
-                        transition: { duration: 0.12, ease: EASE_OUT_STRONG }
-                      }}
-                      className="absolute right-0 top-full z-50 mt-3 w-80 origin-top-right rounded-2xl bg-white p-2 text-ink-950 shadow-[0_24px_60px_-20px_rgb(20_17_17/0.35)]"
+                      layoutId={reduceMotion ? undefined : 'nav-panel'}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0, pointerEvents: 'none' }}
+                      transition={{ layout: glide, opacity: { duration: 0.14 } }}
+                      style={{ borderRadius: 16, boxShadow: '0px 24px 60px -20px rgb(20 17 17 / 0.35)' }}
+                      className="absolute right-0 top-full z-50 mt-3 w-80 bg-white p-2 text-ink-950"
                     >
                       {group.items.map((item) => (
-                        <li key={item.href}>
+                        <motion.li key={item.href} layout={reduceMotion ? false : 'position'}>
                           <NavLink
                             item={item}
                             onClick={() => {
@@ -187,13 +217,11 @@ export default function Navbar({ tone = 'light' }: NavbarProps) {
                           >
                             <span className="flex items-center justify-between text-base font-medium">
                               {item.label}
-                              <span aria-hidden className="text-ink-500 transition-transform duration-200 ease-out-strong group-hover:translate-x-0.5">
-                                {item.external ? '↗' : '→'}
-                              </span>
+                              <span aria-hidden className="text-ink-500">{item.external ? '↗' : '→'}</span>
                             </span>
                             {item.desc && <span className="mt-0.5 block text-sm leading-snug text-ink-500">{item.desc}</span>}
                           </NavLink>
-                        </li>
+                        </motion.li>
                       ))}
                     </motion.ul>
                   )}
@@ -201,19 +229,33 @@ export default function Navbar({ tone = 'light' }: NavbarProps) {
               </div>
             );
           })}
-          <LocaleSwitcher
-            triggerClassName={cn(
-              'h-auto gap-1.5 rounded-full px-4 py-2 text-[0.95rem] font-medium',
-              dark ? 'text-white hover:bg-white/10 hover:text-white' : 'text-ink-950 hover:bg-stone-200 hover:text-ink-950'
-            )}
-            itemClassName="bg-white text-ink-950 hover:bg-stone-100 shadow-none"
-            contentClassName="rounded-2xl bg-white p-2 shadow-[0_24px_60px_-20px_rgb(20_17_17/0.35)]"
-          />
+          <div
+            className="relative isolate"
+            onPointerEnter={(event) => {
+              if (event.pointerType === 'mouse') setHovered('language');
+            }}
+            onFocus={() => setOpenGroup(null)}
+            onClick={() => setOpenGroup(null)}
+          >
+            {hovered === 'language' && highlight}
+            <LocaleSwitcher
+              triggerClassName={cn(
+                'h-auto gap-1.5 rounded-full px-4 py-2 text-[0.95rem] font-medium hover:bg-transparent',
+                dark ? 'text-white hover:text-white' : 'text-ink-950 hover:text-ink-950'
+              )}
+              itemClassName="bg-white text-ink-950 hover:bg-stone-100 shadow-none"
+              contentClassName="rounded-2xl bg-white p-2 shadow-[0_24px_60px_-20px_rgb(20_17_17/0.35)]"
+            />
+          </div>
         </nav>
 
         <button
+          ref={menuButton}
           type="button"
-          onClick={() => setMobileOpen(true)}
+          onClick={() => {
+            setOpenGroup(null);
+            setMobileOpen(true);
+          }}
           aria-label={t('openMenu')}
           aria-expanded={mobileOpen}
           className={cn(
@@ -230,6 +272,7 @@ export default function Navbar({ tone = 'light' }: NavbarProps) {
           <motion.div
             role="dialog"
             aria-modal="true"
+            aria-label={t('openMenu')}
             // Full-screen sheet: drawer curve, a hint of direction, faster exit.
             // Reduced motion keeps only the fade.
             initial={reduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'translateY(-8px)' }}
@@ -243,13 +286,14 @@ export default function Navbar({ tone = 'light' }: NavbarProps) {
               ...(reduceMotion ? {} : { transform: 'translateY(-8px)' }),
               transition: { duration: 0.2, ease: EASE_OUT_STRONG }
             }}
-            className="fixed inset-0 z-50 flex flex-col bg-stone-100 lg:hidden"
+            className="fixed inset-0 z-50 flex flex-col bg-stone-100 text-ink-950 lg:hidden"
           >
             <div className="flex items-start justify-between px-4 py-6">
               <Link href="/" onClick={() => setMobileOpen(false)}>
                 <Wordmark />
               </Link>
               <button
+                autoFocus
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label={t('closeMenu')}
@@ -258,10 +302,15 @@ export default function Navbar({ tone = 'light' }: NavbarProps) {
                 <X className="h-6 w-6" />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto px-4 pb-10">
+            <div className="flex-1 overflow-y-auto overscroll-contain px-4 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
               <nav aria-label="Mobile" className="flex flex-col gap-10 pt-4">
-                {groups.map((group) => (
-                  <div key={group.id}>
+                {groups.map((group, i) => (
+                  <motion.div
+                    key={group.id}
+                    initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ ...glide, delay: reduceMotion ? 0 : 0.05 + i * 0.045 }}
+                  >
                     <p className="label-caps mb-2 text-ink-500">{group.label}</p>
                     <ul className="border-t border-ink-950/20">
                       {group.items.map((item) => (
@@ -272,7 +321,7 @@ export default function Navbar({ tone = 'light' }: NavbarProps) {
                               track(item, 'mobile_menu');
                               setMobileOpen(false);
                             }}
-                            className="flex items-center justify-between py-4 font-serif text-[1.75rem] leading-tight"
+                            className="flex items-center justify-between py-4 font-serif text-[1.75rem] leading-tight transition-colors active:text-cardinal-700"
                           >
                             {item.label}
                             <span aria-hidden className="font-display text-xl font-light">
@@ -282,7 +331,7 @@ export default function Navbar({ tone = 'light' }: NavbarProps) {
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  </motion.div>
                 ))}
               </nav>
               <div className="mt-10">

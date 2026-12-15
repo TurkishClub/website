@@ -1,6 +1,7 @@
 'use client';
 
-import type { CSSProperties, PointerEvent } from 'react';
+import { useRef, type CSSProperties, type PointerEvent, type ReactNode } from 'react';
+import { motion, useScroll, type MotionStyle } from 'framer-motion';
 import { ImageIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import styles from './Hero.module.css';
@@ -35,16 +36,17 @@ function tiltPrint({ currentTarget, nativeEvent, pointerType }: PointerEvent<HTM
   currentTarget.style.setProperty('--yaw', `${x * 18}deg`);
 }
 
-export default function PhotoScatter() {
+export default function PhotoScatter({ children }: { children: ReactNode }) {
   const captions = useTranslations('HomeLists').raw('heroPhotos') as string[];
+  const album = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: album, offset: ['end end', 'end start'] });
 
-  return ROWS.map((row, i) => (
+  const rows = ROWS.map((row, i) => (
     <div key={i} className={styles.row} style={{ gridRow: i + 1 }} aria-hidden>
       {row.map(({ caption, x, y, tilt, colors: [light, mid, dark] }) => (
-        <figure
+        <div
           key={caption}
-          className={styles.print}
-          onPointerMove={tiltPrint}
+          className={styles.slot}
           style={{
             '--x': `${x}%`,
             '--y': `${y}%`,
@@ -55,13 +57,22 @@ export default function PhotoScatter() {
             '--dark': dark
           } as CSSProperties}
         >
-          {/* Replace this square with the event photo when available. */}
-          <div className={styles.placeholder}>
-            <ImageIcon className="size-1/5 text-white/55" strokeWidth={1.25} />
-          </div>
-          <figcaption className="font-hand text-ink-700">{captions[caption]}</figcaption>
-        </figure>
+          <figure className={styles.print} onPointerMove={tiltPrint}>
+            {/* Replace this square with the event photo when available. */}
+            <div className={styles.placeholder}>
+              <ImageIcon className="size-1/5 text-white/55" strokeWidth={1.25} />
+            </div>
+            <figcaption className="font-hand text-ink-700">{captions[caption]}</figcaption>
+          </figure>
+        </div>
       ))}
     </div>
   ));
+
+  return (
+    <motion.section ref={album} className={`${styles.album} text-white`} style={{ '--scroll': scrollYProgress } as MotionStyle}>
+      {rows}
+      {children}
+    </motion.section>
+  );
 }
